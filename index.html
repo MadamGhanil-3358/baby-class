@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Baby Math World - Learn Numbers 1 to 5</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none; /* Prevents accidental text selection on tap, better for babies */
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(145deg, #f9e7b3 0%, #f5cda0 100%);
+            font-family: 'Comic Neue', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI Emoji', 'Apple Color Emoji', cursive, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        /* Main app card */
+        .app-container {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(255, 250, 225, 0.9);
+            border-radius: 80px 80px 70px 70px;
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.2), inset 0 2px 4px rgba(255,255,200,0.8);
+            overflow: hidden;
+            backdrop-filter: blur(2px);
+            transition: all 0.2s ease;
+        }
+
+        /* header fun area */
+        .header {
+            background: #ffb347;
+            background: linear-gradient(135deg, #ff9a3c, #ff6f3c);
+            padding: 20px 20px 12px 20px;
+            text-align: center;
+            color: white;
+            text-shadow: 3px 3px 0 #c13b00;
+            border-bottom: 5px solid #ffdd99;
+        }
+
+        .header h1 {
+            font-size: 2.4rem;
+            margin: 0;
+            letter-spacing: 2px;
+            word-break: keep-all;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            margin: 8px 0 0;
+            opacity: 0.95;
+            font-weight: bold;
+        }
+
+        /* number display central */
+        .number-showcase {
+            background: #fff6e5;
+            margin: 25px 25px 15px 25px;
+            border-radius: 65px;
+            padding: 25px 15px;
+            text-align: center;
+            box-shadow: inset 0 5px 12px rgba(0,0,0,0.05), 0 15px 20px rgba(0,0,0,0.1);
+            border: 3px solid #ffd966;
+        }
+
+        .big-number {
+            font-size: 12rem;
+            font-weight: bold;
+            color: #ff8c42;
+            text-shadow: 8px 8px 0 #ffd966;
+            margin: 0;
+            line-height: 1;
+            transition: transform 0.2s ease;
+            font-family: 'Comic Neue', 'Comic Sans MS', monospace;
+            letter-spacing: 15px;
+        }
+
+        .word-number {
+            font-size: 2.2rem;
+            background: #ffe0a3;
+            display: inline-block;
+            padding: 8px 28px;
+            border-radius: 60px;
+            color: #b64900;
+            margin-top: 12px;
+            font-weight: bold;
+            box-shadow: inset 0 -2px 0 #ffb347, 0 6px 12px rgba(0,0,0,0.05);
+        }
+
+        .counting-dots {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin: 20px auto 10px;
+            max-width: 90%;
+        }
+
+        .dot {
+            width: 48px;
+            height: 48px;
+            background-color: #ffaa55;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 0 #a45d2e;
+            transition: all 0.1s ease;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            background: radial-gradient(circle at 30% 30%, #ffb347, #ff7e33);
+        }
+
+        /* card grid for numbers */
+        .numbers-panel {
+            padding: 15px 20px 30px 20px;
+        }
+
+        .numbers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+            gap: 20px;
+            justify-items: center;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .num-card {
+            background: white;
+            width: 100%;
+            max-width: 130px;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 45px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 12px 18px rgba(0, 0, 0, 0.1);
+            background: #fff9ef;
+            border: 3px solid #ffe2b5;
+        }
+
+        .num-card:active {
+            transform: scale(0.94);
+            background: #ffefcf;
+        }
+
+        .num-card .card-digit {
+            font-size: 3.2rem;
+            font-weight: bold;
+            color: #ee7b2e;
+            margin-top: 8px;
+        }
+
+        .num-card .card-label {
+            font-size: 1rem;
+            background: #fbd26a;
+            padding: 5px 12px;
+            border-radius: 40px;
+            color: #833a00;
+            margin-top: 6px;
+            font-weight: bold;
+        }
+
+        /* special effect for active card */
+        .active-card {
+            background: #ffdd99;
+            border: 5px solid #ff9f4a;
+            box-shadow: 0 0 0 5px #ffd9a5, 0 18px 25px rgba(0,0,0,0.15);
+            transform: scale(1.02);
+        }
+
+        /* animals / counting extra */
+        .fun-animal {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin: 10px 20px 25px 20px;
+            background: #ffe9c7;
+            border-radius: 60px;
+            padding: 10px 15px;
+            flex-wrap: wrap;
+        }
+
+        .animal-icon {
+            font-size: 2rem;
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2));
+            transition: all 0.2s;
+        }
+
+        .count-text {
+            font-size: 1.3rem;
+            font-weight: bold;
+            background: white;
+            border-radius: 40px;
+            padding: 5px 18px;
+            color: #c25200;
+        }
+
+        /* button area reset & audio toggle */
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 5px 20px 30px 20px;
+        }
+
+        .btn {
+            font-family: inherit;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            background: #ffb86b;
+            padding: 12px 28px;
+            border-radius: 50px;
+            color: white;
+            text-shadow: 1px 1px 0 #b16200;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #b45a1c;
+            transition: 0.07s linear;
+        }
+
+        .btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #b45a1c;
+        }
+
+        .voice-btn {
+            background: #6aa3ff;
+            box-shadow: 0 6px 0 #3b5e9e;
+            text-shadow: none;
+        }
+
+        /* responsive */
+        @media (max-width: 550px) {
+            .big-number {
+                font-size: 6rem;
+                letter-spacing: 8px;
+            }
+            .word-number {
+                font-size: 1.4rem;
+            }
+            .num-card .card-digit {
+                font-size: 2.2rem;
+            }
+            .numbers-grid {
+                gap: 12px;
+            }
+            .dot {
+                width: 38px;
+                height: 38px;
+            }
+            .btn {
+                padding: 8px 20px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .big-number {
+                font-size: 4.5rem;
+            }
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.8rem;
+            background: #ffe2b0;
+            padding: 12px;
+            color: #a1551d;
+            border-top: 2px solid #ffcf8a;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="header">
+        <h1>🐣 1 2 3 Baby Math! 🐨</h1>
+        <p>Tap any number — learn with joy!</p>
+    </div>
+
+    <div class="number-showcase">
+        <div class="big-number" id="bigNumberDisplay">1</div>
+        <div class="word-number" id="wordNumberDisplay">ONE</div>
+        <!-- counting dots area -->
+        <div id="dotsContainer" class="counting-dots"></div>
+    </div>
+
+    <!-- fun animal row: shows quantity as cute icons -->
+    <div class="fun-animal" id="animalRow">
+        <span class="animal-icon">🐥</span>
+        <span class="count-text" id="animalCountText">1 little chick</span>
+    </div>
+
+    <div class="numbers-panel">
+        <div class="numbers-grid" id="numbersGrid">
+            <!-- numbers 1 to 5 buttons will be generated with JS -->
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="btn" id="resetHighlightBtn">✨ Play again ✨</button>
+        <button class="btn voice-btn" id="speakBtn">🔊 Say Number</button>
+    </div>
+    <footer>
+        👶 Touch a number 👆 watch the magic! For baby class: numbers 1 to 5.
+    </footer>
+</div>
+
+<script>
+    // Language and number data for baby class (1 to 5)
+    const numbersData = {
+        1: { word: "ONE", animal: "🐥", animalWord: "chick", pluralAnimal: "chick" },
+        2: { word: "TWO", animal: "🐶", animalWord: "puppy", pluralAnimal: "puppies" },
+        3: { word: "THREE", animal: "🐱", animalWord: "kitty", pluralAnimal: "kitties" },
+        4: { word: "FOUR", animal: "🐸", animalWord: "frog", pluralAnimal: "frogs" },
+        5: { word: "FIVE", animal: "🐝", animalWord: "bee", pluralAnimal: "bees" }
+    };
+
+    // current selected number state
+    let currentNumber = 1;   // 1 to 5
+    let activeCardElement = null;
+
+    // DOM elements
+    const bigNumberDisplay = document.getElementById('bigNumberDisplay');
+    const wordNumberDisplay = document.getElementById('wordNumberDisplay');
+    const dotsContainer = document.getElementById('dotsContainer');
+    const animalRow = document.getElementById('animalRow');
+    const animalCountText = document.getElementById('animalCountText');
+    const numbersGrid = document.getElementById('numbersGrid');
+    const resetBtn = document.getElementById('resetHighlightBtn');
+    const speakBtn = document.getElementById('speakBtn');
+
+    // Helper: generate dots based on number (using beautiful dots)
+    function renderDots(number) {
+        dotsContainer.innerHTML = '';
+        for (let i = 0; i < number; i++) {
+            const dotSpan = document.createElement('div');
+            dotSpan.classList.add('dot');
+            // Adding small stars inside to make it extra cute for babies
+            dotSpan.textContent = '●';
+            dotSpan.style.fontSize = '2rem';
+            dotSpan.style.lineHeight = '1';
+            dotSpan.style.display = 'flex';
+            dotSpan.style.alignItems = 'center';
+            dotSpan.style.justifyContent = 'center';
+            dotsContainer.appendChild(dotSpan);
+        }
+    }
+
+    // Helper: render animal row with fun icons matching quantity
+    function renderAnimalRow(number) {
+        const data = numbersData[number];
+        if (!data) return;
+        const animalIcon = data.animal;
+        // make multiple icons based on number
+        let iconsHtml = '';
+        for (let i = 0; i < number; i++) {
+            iconsHtml += `<span class="animal-icon">${animalIcon}</span>`;
+        }
+        // update animal row innerHTML but keep count text area reference
+        const existingTextSpan = animalCountText;
+        const animalIconsContainer = document.createElement('div');
+        animalIconsContainer.style.display = 'flex';
+        animalIconsContainer.style.gap = '6px';
+        animalIconsContainer.style.flexWrap = 'wrap';
+        animalIconsContainer.style.alignItems = 'center';
+        animalIconsContainer.innerHTML = iconsHtml;
+        
+        // clear previous icons except the text part
+        const oldIcons = animalRow.querySelectorAll('.animal-icon:not(.keep-text)');
+        oldIcons.forEach(icon => icon.remove());
+        // insert new icons before the count text
+        const textSpan = animalCountText;
+        // remove any extra previous duplicate icons container?
+        // simpler: rebuild animal row content but keep the countText element.
+        const parent = animalRow;
+        const children = [...parent.children];
+        for (let child of children) {
+            if (child !== animalCountText && child.classList && !child.classList.contains('keep-text')) {
+                child.remove();
+            }
+        }
+        // now add new icons BEFORE the countText
+        for (let i = 0; i < number; i++) {
+            const newIcon = document.createElement('span');
+            newIcon.classList.add('animal-icon');
+            newIcon.textContent = animalIcon;
+            newIcon.style.fontSize = '2rem';
+            parent.insertBefore(newIcon, animalCountText);
+        }
+        
+        // update text: "3 little kitties" etc
+        let unitWord = number === 1 ? data.animalWord : data.pluralAnimal;
+        animalCountText.textContent = `${number} little ${unitWord} ${number === 1 ? '' : '🐾'}`;
+        if (number === 1) animalCountText.textContent = `${number} little ${unitWord} 🐣`;
+        else animalCountText.textContent = `${number} little ${unitWord} ✨`;
+    }
+
+    // Update all UI for given number
+    function updateUIForNumber(number) {
+        // update big digit
+        bigNumberDisplay.textContent = number;
+        // update word in uppercase
+        const wordData = numbersData[number]?.word || "ONE";
+        wordNumberDisplay.textContent = wordData;
+        
+        // update dots
+        renderDots(number);
+        // update fun animal row
+        renderAnimalRow(number);
+        
+        // additional micro animation: bounce effect on big number (optional)
+        bigNumberDisplay.style.transform = 'scale(1.1)';
+        setTimeout(() => {
+            bigNumberDisplay.style.transform = 'scale(1)';
+        }, 150);
+        
+        // speak automatically only if baby wants, but we keep manual say button and optional auto for fun?
+        // we won't auto speak to avoid overwhelming, but we provide speech button.
+    }
+    
+    // Highlight the active number card in grid
+    function highlightActiveCard(number) {
+        // remove previous active class from any card
+        const allCards = document.querySelectorAll('.num-card');
+        allCards.forEach(card => {
+            card.classList.remove('active-card');
+        });
+        // find card with data-num equals number
+        const targetCard = document.querySelector(`.num-card[data-num="${number}"]`);
+        if (targetCard) {
+            targetCard.classList.add('active-card');
+            activeCardElement = targetCard;
+            // gentle scroll into view if needed? not necessary but nice.
+            targetCard.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+    }
+    
+    // set new number (from click or reset)
+    function setCurrentNumber(number, playSoundEffect = false) {
+        if (number < 1) number = 1;
+        if (number > 5) number = 5;
+        currentNumber = number;
+        updateUIForNumber(currentNumber);
+        highlightActiveCard(currentNumber);
+        // tiny haptic-like vibration if supported (optional, for fun)
+        if (playSoundEffect && window.navigator && window.navigator.vibrate) {
+            window.navigator.vibrate(30);
+        }
+    }
+
+    // Speech function: reads the current number and its word/quantity
+    function speakCurrentNumber() {
+        const number = currentNumber;
+        const word = numbersData[number]?.word || "";
+        const animalWord = number === 1 ? numbersData[number].animalWord : numbersData[number].pluralAnimal;
+        const message = `${number}. ${word}. ${number} ${animalWord}!`;
+        
+        if ('speechSynthesis' in window) {
+            // cancel any ongoing speech for clean experience
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(message);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.9;    // slower for baby understanding
+            utterance.pitch = 1.3;    // cheerful, high pitch
+            utterance.volume = 1;
+            // try to pick a child-friendly voice if available
+            window.speechSynthesis.onvoiceschanged = () => {
+                const voices = window.speechSynthesis.getVoices();
+                const childVoice = voices.find(voice => voice.lang === 'en-US' && voice.name.includes('Google UK') || voice.name.includes('Samantha') || voice.name.includes('Karen'));
+                if (childVoice) utterance.voice = childVoice;
+                window.speechSynthesis.speak(utterance);
+            };
+            if (window.speechSynthesis.getVoices().length) {
+                const voices = window.speechSynthesis.getVoices();
+                const preferred = voices.find(v => v.lang === 'en-US' && (v.name.includes('Child') || v.name.includes('Samantha')));
+                if (preferred) utterance.voice = preferred;
+            }
+            window.speechSynthesis.speak(utterance);
+        } else {
+            alert("🔊 Your browser doesn't support speech. But you can count with mommy!");
+        }
+    }
+
+    // Build number buttons (1 to 5)
+    function buildNumberButtons() {
+        numbersGrid.innerHTML = '';
+        for (let i = 1; i <= 5; i++) {
+            const card = document.createElement('div');
+            card.className = 'num-card';
+            card.setAttribute('data-num', i);
+            // inner HTML with digit + cute label
+            const digitSpan = document.createElement('div');
+            digitSpan.className = 'card-digit';
+            digitSpan.textContent = i;
+            const labelSpan = document.createElement('div');
+            labelSpan.className = 'card-label';
+            // different labels to match baby class
+            const labels = ['🐣 one', '🐶 two', '🐱 three', '🐸 four', '🐝 five'];
+            labelSpan.textContent = labels[i-1];
+            card.appendChild(digitSpan);
+            card.appendChild(labelSpan);
+            card.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const num = parseInt(card.getAttribute('data-num'), 10);
+                setCurrentNumber(num, true);
+                // also add a little celebration animation to the whole showcase
+                const showcase = document.querySelector('.number-showcase');
+                showcase.style.transform = 'scale(0.99)';
+                setTimeout(() => showcase.style.transform = '', 120);
+            });
+            numbersGrid.appendChild(card);
+        }
+    }
+    
+    // Reset: just set current number to 1 and make sure highlight
+    function resetToDefault() {
+        setCurrentNumber(1, true);
+        // optional extra speech "let's start again!"
+        if ('speechSynthesis' in window) {
+            const resetMessage = new SpeechSynthesisUtterance("Let's learn numbers again! Number one");
+            resetMessage.rate = 0.85;
+            resetMessage.pitch = 1.2;
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(resetMessage);
+        }
+    }
+    
+    // extra: random happy animation but not needed, just for fun
+    function addConfettiEffectOnTap(num) {
+        // tiny canvas-free confetti? just make a temporary style flash
+        const container = document.querySelector('.app-container');
+        container.style.transition = 'background 0.07s';
+        container.style.backgroundColor = '#fff8e7';
+        setTimeout(() => container.style.backgroundColor = '', 150);
+    }
+    
+    // enhance each time setCurrentNumber to add visual flash
+    const originalSet = setCurrentNumber;
+    window.setCurrentNumber = setCurrentNumber; // not needed, just patch
+    // integrate extra effect
+    function setCurrentNumberWithEffect(number, vibrate) {
+        originalSet(number, vibrate);
+        addConfettiEffectOnTap(number);
+    }
+    // override the function globally
+    setCurrentNumber = setCurrentNumberWithEffect;
+    
+    // Initialize app
+    function init() {
+        buildNumberButtons();
+        setCurrentNumber(1, false);
+        // add event listeners for buttons
+        resetBtn.addEventListener('click', () => {
+            resetToDefault();
+        });
+        speakBtn.addEventListener('click', () => {
+            speakCurrentNumber();
+            // add playful bounce to speak button
+            speakBtn.style.transform = 'scale(0.95)';
+            setTimeout(() => speakBtn.style.transform = '', 100);
+        });
+        
+        // Also if baby touches anywhere on the big number, we repeat the speak action (intuitive)
+        bigNumberDisplay.addEventListener('click', () => {
+            speakCurrentNumber();
+        });
+        wordNumberDisplay.addEventListener('click', () => {
+            speakCurrentNumber();
+        });
+        
+        // show happy message on load
+        setTimeout(() => {
+            const welcomeMsg = new SpeechSynthesisUtterance("Hello baby! Let's learn numbers one to five. Tap any number!");
+            welcomeMsg.rate = 0.85;
+            welcomeMsg.pitch = 1.3;
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.speak(welcomeMsg);
+            }
+        }, 400);
+    }
+    
+    // call init when page fully loaded
+    window.addEventListener('DOMContentLoaded', init);
+    
+    // optional: pause speech when multiple taps to avoid overlapping
+    // disable overlapping of speech during fast taps - we cancel before each new speech in speakCurrentNumber
+    // also prevent body scrolling on touch for better baby safety
+    document.body.addEventListener('touchmove', (e) => {
+        // allow but no special action, just prevent if needed? not needed, safe
+    }, { passive: false });
+    
+    // for any card, nice active hint
+</script>
+</body>
+</html>
